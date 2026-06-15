@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jami Varaha Sai Kiran — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #08090d;
+    --surface: #0f1117;
+    --card: #13151e;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(120,180,255,0.25);
+    --text: #e8eaf0;
+    --muted: #7a8099;
+    --accent: #4f8ef7;
+    --accent2: #7c5cbf;
+    --accent3: #2dbf9a;
+    --tag-bg: rgba(79,142,247,0.1);
+    --tag-color: #82b0ff;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Space Grotesk', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem 5%;
+    background: rgba(8,9,13,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 5%; }
+  .container { max-width: 960px; margin: 0 auto; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding-top: 8rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    background-image:
+      linear-gradient(rgba(79,142,247,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,142,247,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    position: absolute; inset: 0; z-index: 0;
+  }
+  .hero-glow {
+    position: absolute; top: 20%; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(79,142,247,0.08) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block; width: 32px; height: 1px;
+    background: var(--accent);
+  }
+  h1.hero-name {
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  h1.hero-name span { color: var(--accent); }
+  .hero-role {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 1.75rem;
+  }
+  .hero-desc {
+    max-width: 560px;
+    color: #9ba3bf;
+    font-size: 1.05rem;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    border: 1px solid var(--border-hover);
+    color: var(--text);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.05); transform: translateY(-1px); }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* ── SECTION HEADERS ── */
+  .section-tag {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  h2.section-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 500px;
+    margin-bottom: 3rem;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--surface); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+  .skill-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .skill-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.75rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--tag-color);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    letter-spacing: 0.02em;
+  }
+  .tag-green { background: rgba(45,191,154,0.1); color: #5fd4b4; }
+  .tag-purple { background: rgba(124,92,191,0.1); color: #b49de8; }
+  .tag-orange { background: rgba(240,140,60,0.12); color: #f5a462; }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    display: flex; flex-direction: column;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .project-card:hover { border-color: var(--border-hover); transform: translateY(-4px); }
+  .project-card:hover::before { opacity: 1; }
+  .project-num {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    letter-spacing: 0.1em;
+  }
+  .project-card h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+  .project-card p {
+    color: #8a92ad;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    flex: 1;
+    margin-bottom: 1.5rem;
+  }
+  .project-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 0.75rem;
+  }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .proj-link {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    transition: gap 0.2s;
+  }
+  .proj-link:hover { gap: 0.55rem; }
+
+  /* ── EXPERIENCE / CERTS ── */
+  #certs { background: var(--surface); }
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+  }
+  .cert-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+    transition: border-color 0.2s;
+  }
+  .cert-card:hover { border-color: var(--border-hover); }
+  .cert-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .cert-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .cert-card p { font-size: 0.82rem; color: var(--muted); }
+
+  /* ── EDUCATION ── */
+  .edu-timeline { display: flex; flex-direction: column; gap: 1.25rem; }
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 1rem;
+    transition: border-color 0.2s;
+  }
+  .edu-card:hover { border-color: var(--border-hover); }
+  .edu-degree { font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .edu-school { font-size: 0.875rem; color: var(--muted); margin-bottom: 0.5rem; }
+  .edu-year { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+  .edu-score {
+    text-align: right; flex-shrink: 0;
+  }
+  .edu-score .score-val {
+    font-family: var(--mono);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent3);
+  }
+  .edu-score .score-label { font-size: 0.75rem; color: var(--muted); }
+
+  /* ── CONTACT ── */
+  #contact { text-align: center; }
+  .contact-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3.5rem 2.5rem;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+  .contact-links {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem;
+    margin-top: 2rem;
+  }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.65rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-link:hover { border-color: var(--border-hover); background: rgba(79,142,247,0.06); }
+  .contact-link svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem 4%; }
+    .nav-links { gap: 1.25rem; }
+    section { padding: 4.5rem 4%; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; }
+    .edu-card { flex-direction: column; }
+    .edu-score { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">jvsk.dev</a>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="container hero-content">
+    <div class="hero-eyebrow">AI & ML Engineer · Data Analyst</div>
+    <h1 class="hero-name">Jami Varaha<br/><span>Sai Kiran</span></h1>
+    <p class="hero-role">Building intelligent systems &amp; data-driven solutions</p>
+    <p class="hero-desc">
+      CS undergrad specialising in AI &amp; ML at GVP College, Vizag.
+      I turn raw data into actionable insight and ship end-to-end AI applications
+      — from transformer-based content generators to live GPS fuel-delivery platforms.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View Projects ↓</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">9.0</div>
+        <div class="stat-label">CGPA</div>
+      </div>
+      <div>
+        <div class="stat-num">3+</div>
+        <div class="stat-label">AI Projects</div>
+      </div>
+      <div>
+        <div class="stat-num">2</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+      <div>
+        <div class="stat-num">97%</div>
+        <div class="stat-label">Class X Score</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-tag">// what I work with</p>
+    <h2 class="section-title">Technical Skills</h2>
+    <p class="section-sub">A full-stack ML toolkit from data wrangling to model deployment.</p>
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <div class="skill-icon" style="background:rgba(79,142,247,0.12);">🐍</div>
+        <h3>Languages</h3>
+        <div class="skill-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Java</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon" style="background:rgba(45,191,154,0.12);">🤖</div>
+        <h3>ML &amp; AI</h3>
+        <div class="skill-tags">
+          <span class="tag tag-green">scikit-learn</span>
+          <span class="tag tag-green">PyTorch</span>
+          <span class="tag tag-green">Transformers</span>
+          <span class="tag tag-green">NLP</span>
+          <span class="tag tag-green">OpenCV</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon" style="background:rgba(240,140,60,0.12);">📊</div>
+        <h3>Data &amp; Visualisation</h3>
+        <div class="skill-tags">
+          <span class="tag tag-orange">Pandas</span>
+          <span class="tag tag-orange">NumPy</span>
+          <span class="tag tag-orange">Matplotlib</span>
+          <span class="tag tag-orange">Power BI</span>
+          <span class="tag tag-orange">Tableau</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon" style="background:rgba(124,92,191,0.12);">🛠️</div>
+        <h3>Dev &amp; Tooling</h3>
+        <div class="skill-tags">
+          <span class="tag tag-purple">Flask</span>
+          <span class="tag tag-purple">REST APIs</span>
+          <span class="tag tag-purple">GitHub</span>
+          <span class="tag tag-purple">VS Code</span>
+          <span class="tag tag-purple">SQLite</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="section-tag">// things I've built</p>
+    <h2 class="section-title">Projects</h2>
+    <p class="section-sub">End-to-end applications combining AI, full-stack development, and real-world APIs.</p>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-num">01 / FULL-STACK</div>
+        <h3>Fuel-Express</h3>
+        <p>
+          Online fuel delivery platform with real-time GPS tracking, role-based dashboards for Users, Admins, and Delivery Agents, Google Maps integration, and Razorpay secure payments.
+        </p>
+        <div class="project-footer">
+          <div class="project-stack">
+            <span class="tag">Flask</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">Google Maps API</span>
+            <span class="tag">Razorpay</span>
+          </div>
+          <a class="proj-link" href="https://github.com/JVSaikiran2005/Fuel_express" target="_blank">GitHub →</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">02 / AI · NLP</div>
+        <h3>AI Content Generator</h3>
+        <p>
+          Local AI content generation tool powered by the Flan-T5 transformer model. Runs entirely offline — no external APIs needed. Flask REST backend with a responsive Tailwind CSS frontend.
+        </p>
+        <div class="project-footer">
+          <div class="project-stack">
+            <span class="tag tag-green">Flan-T5</span>
+            <span class="tag tag-green">PyTorch</span>
+            <span class="tag tag-green">Hugging Face</span>
+            <span class="tag">Flask</span>
+          </div>
+          <a class="proj-link" href="https://github.com/JVSaikiran2005/Ai-content" target="_blank">GitHub →</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">03 / AI · TRAVEL</div>
+        <h3>WanderWise AI</h3>
+        <p>
+          Full-stack AI travel planner generating personalised day-by-day itineraries based on destination, budget, and interests using a local distilGPT-2 model — zero cloud API dependency.
+        </p>
+        <div class="project-footer">
+          <div class="project-stack">
+            <span class="tag tag-purple">distilGPT-2</span>
+            <span class="tag tag-purple">Hugging Face</span>
+            <span class="tag">Flask</span>
+            <span class="tag">Google Maps</span>
+          </div>
+          <a class="proj-link" href="https://github.com/JVSaikiran2005/Ai-trip" target="_blank">GitHub →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="container">
+    <p class="section-tag">// credentials</p>
+    <h2 class="section-title">Certifications</h2>
+    <p class="section-sub">Verified learning from industry-leading platforms.</p>
+    <div class="certs-grid">
+
+      <div class="cert-card">
+        <div class="cert-icon" style="background:rgba(79,142,247,0.12);">📐</div>
+        <div>
+          <h3>Data Science for Engineers</h3>
+          <p>NPTEL — IIT Course</p>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon" style="background:rgba(240,140,60,0.12);">☁️</div>
+        <div>
+          <h3>AI Foundations Associate</h3>
+          <p>Oracle Cloud Infrastructure</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <p class="section-tag">// background</p>
+    <h2 class="section-title">Education</h2>
+    <p class="section-sub">A strong academic foundation across all stages.</p>
+    <div class="edu-timeline">
+
+      <div class="edu-card">
+        <div>
+          <div class="edu-degree">B.Tech — Computer Science &amp; Engineering (AI &amp; ML)</div>
+          <div class="edu-school">Gayatri Vidya Parishad College, Visakhapatnam, AP</div>
+          <div class="edu-year">2023 – 2027 · Ongoing</div>
+        </div>
+        <div class="edu-score">
+          <div class="score-val">9.0</div>
+          <div class="score-label">CGPA</div>
+        </div>
+      </div>
+
+      <div class="edu-card">
+        <div>
+          <div class="edu-degree">Senior Secondary (Class XII)</div>
+          <div class="edu-school">Narayana Junior College, Kakinada · BIE AP</div>
+          <div class="edu-year">2023</div>
+        </div>
+        <div class="edu-score">
+          <div class="score-val">92%</div>
+          <div class="score-label">Percentage</div>
+        </div>
+      </div>
+
+      <div class="edu-card">
+        <div>
+          <div class="edu-degree">Secondary (Class X)</div>
+          <div class="edu-school">Oxford English Medium School, Kakinada · BSE AP</div>
+          <div class="edu-year">2021</div>
+        </div>
+        <div class="edu-score">
+          <div class="score-val">97%</div>
+          <div class="score-label">Percentage</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-card">
+      <p class="section-tag" style="justify-content:center;">// let's connect</p>
+      <h2 class="section-title">Open to Opportunities</h2>
+      <p style="color:var(--muted); font-size:1rem; max-width:420px; margin:0 auto 0.5rem; line-height:1.75;">
+        Actively seeking <strong style="color:var(--text);">Data Analyst ,AI&ML Engineer</strong> roles. Let's build something data-driven together.
+      </p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:kiransai89127@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+          kiransai89127@gmail.com
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/varaha-sai-kiran-jami-61728029a/" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a class="contact-link" href="https://github.com/JVSaikiran2005" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          GitHub
+        </a>
+        <a class="contact-link" href="tel:9392517131">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          +91 93925 17131
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built with intention · Jami Varaha Sai Kiran © 2025</p>
+</footer>
+
+</body>
+</html>
